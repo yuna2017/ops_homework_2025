@@ -5,16 +5,19 @@
 ### 1.1 依赖管理（Conda）
 
 #### 创建conda环境
+
 ```bash
 conda env create -f environment.yml
 ```
 
 #### 激活环境
+
 ```bash
 conda activate ops-demo
 ```
 
 #### 导出环境（用于备份）
+
 ```bash
 conda env export > environment.yml
 ```
@@ -22,11 +25,13 @@ conda env export > environment.yml
 ### 1.2 Docker构建与运行
 
 #### 构建开发环境镜像
+
 ```bash
 docker build -f Dockerfile.dev -t ops-demo:dev .
 ```
 
 #### 运行开发环境容器
+
 ```bash
 docker run -d \
   --name ops-demo-dev \
@@ -36,11 +41,13 @@ docker run -d \
 ```
 
 #### 构建测试环境镜像
+
 ```bash
 docker build -f Dockerfile.test -t ops-demo:test .
 ```
 
 #### 运行测试环境容器
+
 ```bash
 docker run -d \
   --name ops-demo-test \
@@ -49,12 +56,14 @@ docker run -d \
 ```
 
 #### 查看容器日志
+
 ```bash
 docker logs ops-demo-dev
 docker logs ops-demo-test
 ```
 
 #### 停止和删除容器
+
 ```bash
 docker stop ops-demo-dev ops-demo-test
 docker rm ops-demo-dev ops-demo-test
@@ -63,6 +72,7 @@ docker rm ops-demo-dev ops-demo-test
 ### 1.3 生产环境部署（Systemd）
 
 #### 创建应用用户和目录
+
 ```bash
 # 创建用户和组
 sudo useradd -r -s /bin/false ops-demo
@@ -77,6 +87,7 @@ sudo chown -R ops-demo:ops-demo /var/log/ops-demo
 ```
 
 #### 部署应用代码
+
 ```bash
 # 复制文件到生产目录
 sudo cp app.py /opt/ops-demo/
@@ -89,6 +100,7 @@ sudo -u ops-demo conda env create -f environment.yml
 ```
 
 #### 安装systemd服务
+
 ```bash
 # 复制service文件
 sudo cp demo_service.service /etc/systemd/system/
@@ -104,6 +116,7 @@ sudo systemctl start demo_service.service
 ```
 
 #### 管理服务
+
 ```bash
 # 查看服务状态
 sudo systemctl status demo_service.service
@@ -134,6 +147,7 @@ sudo systemctl disable demo_service.service
 ### 为什么不选择uv
 
 虽然uv是一个快速的Python包管理器，但考虑到：
+
 - Conda在科学计算和运维场景中更成熟
 - Conda可以管理非Python依赖
 - 团队可能更熟悉Conda
@@ -360,6 +374,3 @@ systemctl list-dependencies demo_service.service
    - 统一日志管理
    - 网络服务依赖
 4. ✅ 提供了完整的部署文档和操作命令
-
-所有文件已按照要求的目录结构组织，可以直接提交到GitHub仓库。
-
