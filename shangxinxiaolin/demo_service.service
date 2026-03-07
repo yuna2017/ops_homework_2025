@@ -1,0 +1,54 @@
+[Unit]
+Description=教学辅助系统后端服务
+Documentation=https://github.com/yuna2017/OpsBranch2025_lesson
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ops-demo
+Group=ops-demo
+WorkingDirectory=/opt/ops-demo
+Environment="ENV=production"
+Environment="PORT=5000"
+Environment="HOST=0.0.0.0"
+# 注意：conda路径需要根据实际安装位置调整
+# 常见conda安装路径：
+# - /opt/conda/envs/ops-demo/bin (miniconda3标准安装)
+# - /home/ops-demo/miniconda3/envs/ops-demo/bin (用户安装)
+# - /usr/local/miniconda3/envs/ops-demo/bin (其他位置)
+# 如果conda安装在其他位置，请运行以下命令查找：
+#   conda info --envs  # 查看环境路径
+#   或: conda activate ops-demo && which gunicorn
+Environment="PATH=/opt/conda/envs/ops-demo/bin:/usr/local/bin:/usr/bin:/bin"
+
+# 使用conda环境中的gunicorn运行服务
+# 如果conda不在/opt/conda，请修改下面的路径为实际路径
+# 例如：/home/ops-demo/miniconda3/envs/ops-demo/bin/gunicorn
+ExecStart=/opt/conda/envs/ops-demo/bin/gunicorn \
+    --bind 0.0.0.0:5000 \
+    --workers 4 \
+    --timeout 30 \
+    --access-logfile /var/log/ops-demo/access.log \
+    --error-logfile /var/log/ops-demo/error.log \
+    --log-level info \
+    app:app
+
+# 自动重启配置
+Restart=always
+RestartSec=10
+StartLimitInterval=300
+StartLimitBurst=5
+
+# 日志管理
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ops-demo
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

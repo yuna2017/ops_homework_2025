@@ -1,0 +1,11 @@
+name: ops-demo
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - flask==3.0.0
+    - gunicorn==21.2.0
+
